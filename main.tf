@@ -10,7 +10,7 @@ data "aws_iam_policy_document" "patch-manager-policy-doc" {
   #checkov:skip=CKV_TF_1: "Ensure Terraform module sources use a commit hash"
 
   statement {
-     actions = ["ec2:*",
+    actions = ["ec2:*",
       "ssm:*",
       "cloudwatch:*",
       "cloudformation:*",
