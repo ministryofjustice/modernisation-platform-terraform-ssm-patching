@@ -10,18 +10,13 @@ data "aws_iam_policy_document" "patch-manager-policy-doc" {
   #checkov:skip=CKV_TF_1: "Ensure Terraform module sources use a commit hash"
 
   statement {
-
-    # Ignore this check on tfsec - it causes a fail on resources *. The resource is required for patching purposes
-    #tfsec:ignore:aws-iam-no-policy-wildcards
-    actions = ["ec2:*",
+     actions = ["ec2:*",
       "ssm:*",
       "cloudwatch:*",
       "cloudformation:*",
       "iam:*",
       "lambda:*"
     ]
-    # Ignore this check on tfsec - it causes a fail on resources *. The resource is required for patching purposes
-    #tfsec:ignore:aws-iam-no-policy-wildcards
     resources = ["*"]
   }
 }
@@ -35,9 +30,6 @@ resource "aws_iam_policy" "patch_manager" {
 }
 
 resource "aws_iam_role" "patch_manager" {
-  # Ignore this check on tfsec - it causes a fail on resources *. The resource is required for patching purposes
-  #tfsec:ignore:aws-iam-no-policy-wildcards
-
   name = "patch-manager-iam-role"
   tags = var.tags
   assume_role_policy = jsonencode({
